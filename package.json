@@ -1,0 +1,7 @@
+{
+  "name": "busqueda-del-tesoro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Búsquedas del tesoro para jugar en casa",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

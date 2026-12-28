@@ -1,0 +1,19 @@
+/* A4 vertical, 4 tarjetas por hoja. Con 10 mm de margen quedan 190 x 277 mm útiles. */
+@page { size: A4 portrait; margin: 10mm; }
+html, body { background: #fff; }
+#app, dialog, noscript { display: none !important; }
+#impresion { display: block !important; }
+* { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+body[data-papel="tarjetas"] .papel-chuleta, body[data-papel="chuleta"] .papel-tarjetas { display: none; }
+.hoja { display: grid; grid-template-columns: 95mm 95mm; grid-auto-rows: 135mm; width: 190mm; break-inside: avoid; }
+.hoja + .hoja { break-before: page; }
+.hoja .tarjeta { font-size: 11.5pt; width: 100%; height: 100%; aspect-ratio: auto; }
+.corte { width: 95mm; height: 135mm; padding: 2mm; border: 1px dashed #999; }
+
+.papel-chuleta { font-size: 11pt; line-height: 1.35; }
+.papel-chuleta h1 { font-size: 20pt; }
+.papel-chuleta table { width: 100%; border-collapse: collapse; }
+.papel-chuleta th, .papel-chuleta td { text-align: left; vertical-align: top; padding: 2mm; border-bottom: 1px solid #888; }
+.papel-chuleta tr { break-inside: avoid; }
+.papel-chuleta .num { font-size: 15pt; font-weight: 800; }
